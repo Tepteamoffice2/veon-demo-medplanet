@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { offers, uah, discount, FUTURE } from "../data/site";
+---
+<section id="offers" class="section offers" data-rec="R-034" aria-labelledby="offers-h">
+  <div class="container">
+    <div class="offers__head">
+      <h2 id="offers-h" class="h2">Макети зі знижкою</h2>
+      <div class="offers__aside">
+        <p>Назвіть менеджеру код товару: він уточнить наявність і ціну.</p>
+        <FutureLink note={FUTURE} class="quiet future-link--start">Усі знижки</FutureLink>
+      </div>
+    </div>
+
+    <ul class="shelf" aria-label="Товари зі знижкою">
+      {offers.map((o) => (
+        <li class="good">
+          <div class="good__pic">
+            <Image src={o.img} alt={o.name} widths={[240, 360, 480, 600]} sizes="(min-width: 75rem) 200px, (min-width: 48rem) 30vw, 64vw" loading="lazy" decoding="async" />
+            <span class="good__badge">−{discount(o)}%</span>
+          </div>
+          <h3 class="good__name">{o.name}</h3>
+          <p class="good__code">Код товару {o.code}</p>
+          <p class="good__price">
+            <span class="visually-hidden">Ціна </span><strong>{uah(o.price)}</strong>
+            <s><span class="visually-hidden">Стара ціна </span>{uah(o.old)}</s>
+          </p>
+          <FutureLink note="Онлайн-замовлення з'явиться в повній версії сайту" class="good__cart future-link--start future-link--up">Додати у кошик</FutureLink>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .offers { padding-top: 0; padding-bottom: var(--space-8); }
+  .offers__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .offers__aside { display: grid; gap: var(--space-2); justify-items: start; color: var(--color-muted); max-width: 36ch; }
+
+  .shelf { position: relative; list-style: none; margin: 0 calc(-1 * var(--space)); padding: 0 var(--space) var(--space-4); display: grid; grid-auto-flow: column; grid-auto-columns: 66%; gap: var(--space-5); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space); border-top: 2px solid var(--color-text); padding-top: var(--space-5); scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+  .good { position: relative; display: flex; flex-direction: column; gap: var(--space-2); scroll-snap-align: start; min-width: 0; }
+  .good__pic { position: relative; aspect-ratio: 1; margin-bottom: var(--space-2); }
+  .good__pic :global(img) { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: darken; }
+  .good__badge { position: absolute; top: 0; left: 0; display: inline-grid; place-items: center; min-width: 3.25rem; height: 2rem; padding-inline: var(--space-2); border-radius: 999px; background: var(--color-text); color: var(--color-surface); font-family: var(--font-display); font-weight: 800; font-size: 1.125rem; line-height: 1; }
+  .good__name { font-family: var(--font-body); font-weight: 400; font-size: var(--text-body); line-height: 1.35; letter-spacing: 0; }
+  .good__name { margin-bottom: var(--space-3); }
+  .good__code { margin-top: auto; font-size: var(--text-small); color: var(--color-muted); }
+  .good__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+  .good__price strong { font-family: var(--font-display); font-weight: 800; font-size: var(--text-figure); line-height: 1; white-space: nowrap; }
+  .good__price s { color: var(--color-muted); font-size: var(--text-small); white-space: nowrap; }
+  .good__cart { align-self: stretch; justify-content: center; min-height: 44px; margin-top: var(--space-2); border: 2px solid var(--color-border); border-radius: var(--radius); color: var(--color-muted); font-size: var(--text-small); font-weight: 700; cursor: not-allowed; }
+  .good__cart:hover { border-color: var(--color-muted); }
+  .good__cart :global(.future-link__note) { white-space: normal; width: max-content; max-width: 13rem; }
+
+  @media (min-width: 48rem) {
+    .offers__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--space-6); }
+    .shelf { margin-inline: 0; padding-inline: 0; overflow: visible; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-7); scroll-snap-type: none; }
+  }
+  @media (min-width: 75rem) {
+    .shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--space-5); }
+  }
+</style>

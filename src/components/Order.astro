@@ -1,0 +1,48 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { mainPhone, FUTURE } from "../data/site";
+---
+<section id="order" class="order" data-rec="R-035" aria-labelledby="order-h">
+  <div class="container order__grid">
+    <div class="order__main">
+      <h2 id="order-h" class="h2">Як замовити</h2>
+      <ol class="steps">
+        <li><span class="mark" aria-hidden="true">1</span><span>Оберіть товар або назвіть менеджеру його код.</span></li>
+        <li><span class="mark" aria-hidden="true">2</span><span>Менеджер передзвонить і уточнить замовлення.</span></li>
+        <li><span class="mark" aria-hidden="true">3</span><span>Відправимо день у день, у будь-який населений пункт України.</span></li>
+      </ol>
+      <div class="order__actions">
+        <a class="btn btn--call" href={mainPhone.href} data-rec="R-030"><Icon name="phone" /><span>Подзвонити</span></a>
+        <FutureLink note={FUTURE} class="quiet future-link--start">Доставка і оплата</FutureLink>
+      </div>
+    </div>
+
+    <p class="order__promise">
+      <span class="order__figure">5</span>
+      <span class="order__unit">хвилин</span>
+      <span class="order__caption">від заявки до дзвінка менеджера, не більше.</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .order { background: var(--color-surface); padding-block: var(--space-8); }
+  .order__grid { display: grid; gap: var(--space-7); }
+  .order__main { display: grid; gap: var(--space-5); align-content: start; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); counter-reset: none; }
+  .steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: baseline; font-size: var(--text-lede); font-weight: 400; line-height: 1.4; max-width: 34ch; }
+  .steps .mark { transform: translateY(-0.1em); }
+  .order__actions { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; margin-top: var(--space-2); }
+  .order__hours { font-size: var(--text-small); color: var(--color-muted); }
+
+  .order__promise { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-4); align-items: end; padding-top: var(--space-5); border-top: 2px solid var(--color-text); }
+  .order__figure { grid-row: 1 / span 2; font-family: var(--font-display); font-weight: 800; font-size: var(--text-statement); line-height: 0.8; letter-spacing: -0.03em; }
+  .order__unit { font-family: var(--font-display); font-weight: 800; font-size: var(--text-section); line-height: 1; }
+  .order__caption { color: var(--color-muted); max-width: 28ch; padding-bottom: var(--space-2); }
+
+  @media (min-width: 64rem) {
+    .order__grid { grid-template-columns: minmax(0, 34rem) auto; justify-content: start; column-gap: var(--space-8); align-items: center; }
+    .order__promise { border-top: 0; border-left: 2px solid var(--color-text); padding: 0 0 0 var(--space-6); }
+  }
+</style>

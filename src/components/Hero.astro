@@ -1,0 +1,145 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { heroItems, dirNames, mainPhone, hours } from "../data/site";
+
+const H1 = "Тактична медицина, навчальні макети та медичне обладнання";
+---
+<section id="hero" class="hero" data-rec="R-031,R-039,R-040,R-104">
+  <div class="container">
+    <div class="plate on-deep">
+      <h1 class="plate__h1" data-rec="R-201,S-G-R02">{H1}</h1>
+      <div class="plate__side">
+        <p class="plate__lede">Аптечки, макети зброї, тренажери та обладнання для військових, волонтерів, навчальних і медичних закладів.</p>
+        <div class="plate__actions">
+          <a class="btn btn--call plate__call" href={mainPhone.href} data-rec="R-030,S-G-R01">
+            <Icon name="phone" /><span>Подзвонити</span><span class="btn__num">{mainPhone.label}</span>
+          </a>
+          <a class="tlink plate__pick" href="#directions">Обрати розділ</a>
+        </div>
+        <p class="plate__hours">{hours.calls}</p>
+      </div>
+    </div>
+
+    <div class="stand" aria-label="Предмети з каталогу Medplanet" role="group">
+      {heroItems.map((it, idx) => (
+        <figure class={`stand__item${it.photo ? " is-photo" : ""}`} style={`--i:${it.n};--s:${it.scale}`} data-n={it.n}>
+          <span class="mark stand__mark" aria-hidden="true" style={`--d:${idx}`}>{it.n}</span>
+          <Image
+            src={it.img}
+            alt={it.alt}
+            widths={it.photo ? [240, 360, 480, 600] : [201]}
+            sizes={it.photo ? "(min-width: 64rem) 220px, 62vw" : "(min-width: 64rem) 170px, 50vw"}
+            loading={idx < 4 ? "eager" : "lazy"}
+            fetchpriority={idx === 0 ? "high" : "auto"}
+            decoding="async"
+          />
+        </figure>
+      ))}
+      {heroItems.map((it) => (
+        <a class="stand__line" href={`#${it.dir}`} style={`--i:${it.n}`} data-n={it.n}>
+          <span class="mark" aria-hidden="true">{it.n}</span>
+          <span class="stand__name">{it.name}</span>
+          <span class="stand__dir">{dirNames[it.dir]}</span>
+        </a>
+      ))}
+    </div>
+
+    <ul class="facts" data-rec="R-035">
+      <li><strong>24/7</strong><span>обробка замовлень</span></li>
+      <li><strong>День у день</strong><span>відправка замовлення</span></li>
+      <li><strong>5 422+</strong><span>позицій на сайті</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: 0; padding-bottom: 0; }
+
+  /* Plate */
+  .plate { display: grid; gap: var(--space-4); margin-inline: calc(-1 * var(--space)); padding: var(--space-5) var(--space) var(--space-6); background: var(--color-deep); color: var(--color-on-deep); }
+  .plate__h1 { font-size: var(--text-hero); line-height: 0.98; letter-spacing: -0.015em; max-width: 15ch; }
+  @media (min-width: 64rem) { .plate__h1 { max-width: none; } }
+  .plate__side { display: grid; gap: var(--space-4); align-content: end; }
+  .plate__lede { font-size: var(--text-lede); line-height: 1.45; color: var(--color-on-deep-muted); max-width: 40ch; }
+  .plate__actions { display: grid; gap: var(--space-2); }
+  .plate__call { width: 100%; }
+  @media (max-width: 23.9rem) { .plate__call { padding-inline: var(--space-3); gap: var(--space-2); } .plate__call :global(svg) { display: none; } }
+  .plate__pick { color: var(--color-on-deep); justify-self: start; }
+  .plate__hours { font-size: var(--text-small); color: var(--color-on-deep-muted); }
+
+  /* Stand (mobile: a swipeable strip, each item with its own legend line) */
+  .stand { position: relative; display: grid; grid-template-rows: auto auto; grid-auto-columns: 60%; column-gap: var(--space-4); row-gap: var(--space-3); margin-top: var(--space-5); margin-inline: calc(-1 * var(--space)); padding-inline: var(--space); padding-bottom: var(--space-3); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space); scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+  .stand__item { grid-row: 1; grid-column: var(--i); position: relative; margin: 0; display: grid; place-items: end center; aspect-ratio: 1; scroll-snap-align: start; border-bottom: var(--hairline) solid var(--color-border); }
+  .stand__item :global(img) { width: 82%; height: auto; transition: transform var(--dur-fast) var(--ease-out); }
+  .stand__item.is-photo :global(img) { width: 100%; mix-blend-mode: darken; }
+  .stand__mark { position: absolute; top: var(--space-2); left: 0; z-index: 1; }
+  .stand__line { grid-row: 2; grid-column: var(--i); display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); align-content: start; min-height: 44px; text-decoration: none; border-radius: var(--radius); }
+  .stand__line .mark { display: none; }
+  .stand__name { grid-column: 1 / -1; font-weight: 700; font-size: var(--text-body); line-height: 1.3; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .stand__dir { grid-column: 1 / -1; font-size: var(--text-small); color: var(--color-muted); }
+
+  /* Facts */
+  .facts { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+  .facts li { display: flex; align-items: baseline; gap: var(--space-3); padding-top: var(--space-3); border-top: 2px solid var(--color-text); }
+  .facts strong { font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); line-height: 1; white-space: nowrap; }
+  .facts span { color: var(--color-text); font-size: var(--text-body); font-weight: 700; }
+
+  /* Effect 1: marks appear 1 to 6 (self-running CSS, text and photos visible at once) */
+  @keyframes mark-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+  .stand__mark { animation: mark-in 320ms var(--ease-out) both; animation-delay: calc(250ms + var(--d) * 40ms); }
+
+  /* Effect 2: legend line lights its item */
+  .stand__line:hover .stand__name, .stand__line:focus-visible .stand__name { text-decoration-color: currentColor; }
+  .stand__line:hover .mark, .stand__line:focus-visible .mark { background: var(--color-text); color: var(--color-surface); }
+
+  @media (min-width: 40rem) {
+    .stand { grid-auto-columns: 38%; }
+    .plate__actions { grid-auto-flow: column; justify-content: start; align-items: center; gap: var(--space-5); }
+    .plate__call { width: auto; }
+  }
+
+  @media (min-width: 64rem) {
+    .hero { padding-top: var(--space-5); }
+    .plate { margin-inline: 0; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--space-6); padding: var(--space-6); border-radius: var(--radius-lg); align-items: end; }
+    .plate__actions { grid-auto-flow: row; justify-content: stretch; gap: var(--space-2); }
+    .plate__call { width: 100%; }
+    .stand { margin-inline: 0; padding: 0; overflow: visible; scroll-snap-type: none; margin-top: var(--space-6);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, clamp(15rem, 22vw, 20rem));
+      grid-template-rows: repeat(6, auto); grid-auto-columns: auto; column-gap: var(--space-4); row-gap: 0; }
+    .stand::before { content: ""; grid-column: 1 / 7; grid-row: 1 / -1; align-self: end; border-bottom: var(--hairline) solid var(--color-border); }
+    .stand__item { grid-row: 1 / -1; aspect-ratio: auto; align-self: end; place-items: end center; padding-top: var(--space-3); border-bottom: 0; }
+    .stand__item:first-of-type { justify-items: start; }
+    .plate__hours { display: none; }
+    .stand__item :global(img) { width: calc(var(--s) * 100%); max-width: none; }
+    .stand__item.is-photo :global(img) { width: calc(var(--s) * 100%); margin-bottom: -4%; }
+    .stand__mark { top: var(--space-4); }
+    .stand__line { grid-column: 7; grid-row: var(--i); grid-template-columns: auto minmax(0, 1fr); align-items: center; padding-block: var(--space-1); padding-left: var(--space-5); border-left: var(--hairline) solid var(--color-border); }
+    .stand__line .mark { display: inline-grid; grid-row: 1 / span 2; }
+    .stand__name { grid-column: 2; font-size: var(--text-small); text-decoration: none; }
+    .stand__dir { grid-column: 2; font-size: var(--text-tiny); line-height: 1.3; }
+    .stand__line:hover .stand__name, .stand__line:focus-visible .stand__name { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+    /* item lifts while its legend line is pointed at */
+    .stand:has(.stand__line[data-n="1"]:is(:hover, :focus-visible)) .stand__item[data-n="1"] :global(img),
+    .stand:has(.stand__line[data-n="2"]:is(:hover, :focus-visible)) .stand__item[data-n="2"] :global(img),
+    .stand:has(.stand__line[data-n="3"]:is(:hover, :focus-visible)) .stand__item[data-n="3"] :global(img),
+    .stand:has(.stand__line[data-n="4"]:is(:hover, :focus-visible)) .stand__item[data-n="4"] :global(img),
+    .stand:has(.stand__line[data-n="5"]:is(:hover, :focus-visible)) .stand__item[data-n="5"] :global(img),
+    .stand:has(.stand__line[data-n="6"]:is(:hover, :focus-visible)) .stand__item[data-n="6"] :global(img) { transform: translateY(-4px); }
+    .stand:has(.stand__line[data-n="1"]:is(:hover, :focus-visible)) .stand__item[data-n="1"] .stand__mark,
+    .stand:has(.stand__line[data-n="2"]:is(:hover, :focus-visible)) .stand__item[data-n="2"] .stand__mark,
+    .stand:has(.stand__line[data-n="3"]:is(:hover, :focus-visible)) .stand__item[data-n="3"] .stand__mark,
+    .stand:has(.stand__line[data-n="4"]:is(:hover, :focus-visible)) .stand__item[data-n="4"] .stand__mark,
+    .stand:has(.stand__line[data-n="5"]:is(:hover, :focus-visible)) .stand__item[data-n="5"] .stand__mark,
+    .stand:has(.stand__line[data-n="6"]:is(:hover, :focus-visible)) .stand__item[data-n="6"] .stand__mark { background: var(--color-text); color: var(--color-surface); }
+
+    .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-4); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stand__mark { animation: none; }
+    .stand__item :global(img) { transition: none; }
+    .stand:has(.stand__line:is(:hover, :focus-visible)) .stand__item :global(img) { transform: none; }
+  }
+</style>

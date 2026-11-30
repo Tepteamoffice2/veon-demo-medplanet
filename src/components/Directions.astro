@@ -1,0 +1,120 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { directions, FUTURE } from "../data/site";
+---
+<section id="directions" class="dirs" data-rec="R-033" aria-labelledby="directions-h">
+  <div class="container">
+    <div class="section__head dirs__head">
+      <h2 id="directions-h" class="h2">Каталог за напрямами</h2>
+    </div>
+
+    <div class="dirs__grid">
+      {directions.map((d) => (
+        <article id={d.id} class={`board board--${d.id}`} data-reveal="clip" aria-labelledby={`${d.id}-h`}>
+          <div class="board__text">
+            <h3 id={`${d.id}-h`} class="h3">{d.title}</h3>
+            <p class="board__lede">{d.lede}</p>
+          </div>
+          <div class="board__field" aria-hidden="true">
+            {d.items.map((it, i) => (
+              <figure class={`board__item${it.photo ? " is-photo" : ""}`} data-n={i + 1}>
+                <span class="mark board__mark">{i + 1}</span>
+                <Image src={it.img} alt="" widths={it.photo ? [240, 360, 480] : [201]} sizes={it.photo ? "(min-width: 64rem) 200px, 40vw" : "(min-width: 64rem) 170px, 34vw"} loading="lazy" decoding="async" />
+              </figure>
+            ))}
+          </div>
+          <ol class="board__legend" aria-label={`Розділи: ${d.title}`}>
+            {d.groups.map((g, i) => (
+              <li data-n={i + 1}>
+                <FutureLink note={FUTURE} class="board__link future-link--start">
+                  <span class="mark" aria-hidden="true">{i + 1}</span><span>{g}</span>
+                </FutureLink>
+              </li>
+            ))}
+          </ol>
+          {d.more && (
+            <ul class="board__legend board__more" aria-label={`Інші групи: ${d.title}`}>
+              {d.more.map((g) => (
+                <li><FutureLink note={FUTURE} class="board__link future-link--start"><span>{g}</span></FutureLink></li>
+              ))}
+            </ul>
+          )}
+          <FutureLink note={FUTURE} class="quiet board__all">Усі товари напряму</FutureLink>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .dirs { padding-block: var(--space-7) var(--space-8); }
+  .dirs .section__head { margin-bottom: var(--space-6); }
+  .dirs__grid { display: grid; gap: var(--space-5); }
+  .board { position: relative; display: grid; gap: var(--space-5); align-content: start; padding: var(--space-5) var(--space-4) var(--space-4); border: var(--hairline) solid var(--color-border); border-radius: var(--radius-lg); }
+  .board__text { display: grid; gap: var(--space-3); }
+  .board__lede { color: var(--color-muted); max-width: 46ch; }
+  .board__field { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-start; gap: var(--space-4); min-height: 0; padding-bottom: var(--space-2); border-bottom: var(--hairline) solid var(--color-border); }
+  .board__item { position: relative; margin: 0; flex: 0 1 calc(50% - var(--space-4)); max-width: 11rem; min-width: 0; }
+  .board--dir-training .board__item { flex-basis: calc(33.333% - var(--space-4)); }
+  .board__item :global(img) { width: 100%; height: auto; transition: transform var(--dur-fast) var(--ease-out); }
+  .board__item.is-photo :global(img) { mix-blend-mode: darken; margin-bottom: -8%; }
+  .board__mark { position: absolute; top: 0; left: 0; z-index: 1; }
+
+  .board__legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .board__legend li { border-top: var(--hairline) solid var(--color-line-soft); }
+  .board__legend li:first-child { border-top: 0; }
+  .board__legend :global(.board__link) { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; padding-block: var(--space-1); font-weight: 700; font-size: var(--text-small); border-radius: var(--radius); }
+  .board__legend :global(.board__link:hover) { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .board__more :global(.board__link) { font-weight: 400; color: var(--color-muted); }
+  .board__more li, .board__more li:first-child { border-top: var(--hairline) solid var(--color-line-soft); }
+  .board__more { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); }
+  .board__more :global(.board__link) { font-size: var(--text-tiny); line-height: 1.25; }
+  .board__all { justify-self: start; }
+
+  /* Effect 2 on the boards: a legend line lights its item */
+  .board:has(li[data-n="1"] :global(.future-link):is(:hover, :focus-visible)) .board__item[data-n="1"] .mark,
+  .board:has(li[data-n="2"] :global(.future-link):is(:hover, :focus-visible)) .board__item[data-n="2"] .mark,
+  .board:has(li[data-n="3"] :global(.future-link):is(:hover, :focus-visible)) .board__item[data-n="3"] .mark,
+  .board:has(li[data-n="4"] :global(.future-link):is(:hover, :focus-visible)) .board__item[data-n="4"] .mark,
+  li[data-n]:has(:global(.future-link):is(:hover, :focus-visible)) .mark { background: var(--color-text); color: var(--color-surface); }
+
+  @media (min-width: 40rem) {
+    .board { padding: var(--space-6) var(--space-5) var(--space-5); }
+    .board__field { flex-wrap: nowrap; min-height: 12rem; gap: var(--space-5); }
+    .board__item { flex: 0 1 10rem; max-width: none; }
+    .board__more { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); }
+  }
+
+  @media (min-width: 64rem) {
+    .dirs__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-5); }
+    .board--dir-tactical { grid-column: 1 / span 7; }
+    .board--dir-training { grid-column: 8 / span 5; }
+    .board--dir-medical { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-7); row-gap: var(--space-5); }
+    .board--dir-medical .board__text { grid-column: 1; grid-row: 1; }
+    .board--dir-medical .board__field { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; justify-content: space-between; }
+    .board--dir-medical .board__legend { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-5); }
+    .board--dir-medical .board__legend:not(.board__more) li { border-top: 0; }
+    .board--dir-medical .board__more { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: calc(-1 * var(--space-3)); }
+    .board--dir-medical .board__all { grid-column: 1; }
+    .board--dir-tactical .board__field, .board--dir-training .board__field { justify-content: space-between; min-height: 14rem; }
+    .board--dir-tactical .board__item, .board--dir-training .board__item { flex: 1 1 0; display: grid; justify-items: center; }
+    .board--dir-tactical .board__item :global(img) { width: 100%; max-width: 15rem; }
+    .board--dir-training .board__item :global(img) { width: 100%; max-width: 11rem; }
+    .board--dir-tactical .board__mark, .board--dir-training .board__mark { left: 0; }
+    .board--dir-medical .board__item { flex-basis: 11rem; }
+
+    .board:has(li[data-n="1"] :global(.future-link):is(:hover, :focus-visible)) .board__item[data-n="1"] :global(img),
+    .board:has(li[data-n="2"] :global(.future-link):is(:hover, :focus-visible)) .board__item[data-n="2"] :global(img),
+    .board:has(li[data-n="3"] :global(.future-link):is(:hover, :focus-visible)) .board__item[data-n="3"] :global(img),
+    .board:has(li[data-n="4"] :global(.future-link):is(:hover, :focus-visible)) .board__item[data-n="4"] :global(img) { transform: translateY(-4px); }
+  }
+
+  /* Effect 3 (board reveal) lives in styles/ui.css: its hidden state is scoped under the global .js class. */
+  .board::after { content: ""; position: absolute; inset: -2px; z-index: 2; background: var(--color-bg); transform-origin: 50% 0; transform: scaleY(0); pointer-events: none; transition: transform var(--dur) var(--ease-out); }
+  @media (max-width: 63.99rem) { .board::after { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .board::after { display: none; }
+    .board__item :global(img) { transition: none; transform: none !important; }
+  }
+</style>

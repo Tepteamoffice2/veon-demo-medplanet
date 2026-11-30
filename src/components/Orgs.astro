@@ -1,0 +1,47 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { mailOrg, mainPhone, email, FUTURE } from "../data/site";
+
+const points = [
+  "Участь у Prozorro",
+  "Ремонт і гарантійне обслуговування",
+  "Установка і пусконалагодження",
+  "У команді лікарі, інженери, техніки",
+];
+---
+<section id="orgs" class="orgs on-deep" data-rec="R-032" aria-labelledby="orgs-h">
+  <div class="container orgs__grid">
+    <div class="orgs__intro">
+      <h2 id="orgs-h" class="h2">Для організацій</h2>
+      <p class="orgs__lede">Закупівлі для навчальних і медичних закладів, фондів та інших організацій. Надішліть перелік або коди товарів на <span class="nw">e-mail</span>, менеджер відповість щодо наявності та умов.</p>
+      <div class="orgs__actions">
+        <a class="btn btn--call" href={mailOrg}><Icon name="mail" /><span>Написати запит</span></a>
+        <a class="btn btn--line" href={mainPhone.href}><Icon name="phone" /><span>{mainPhone.label}</span></a>
+      </div>
+      <p class="orgs__mail">{email}</p>
+      <FutureLink note={FUTURE} class="quiet future-link--start">Детальніше про співпрацю</FutureLink>
+    </div>
+    <ul class="orgs__list">
+      {points.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .orgs { background: var(--color-deep); color: var(--color-on-deep); padding-block: var(--space-section-tight); }
+  .orgs__grid { display: grid; gap: var(--space-7); }
+  .orgs__intro { display: grid; gap: var(--space-5); align-content: start; justify-items: start; }
+  .orgs__lede { color: var(--color-on-deep-muted); font-size: var(--text-lede); line-height: 1.5; max-width: 42ch; }
+  .orgs__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .nw { white-space: nowrap; }
+  .orgs__mail { font-size: var(--text-small); color: var(--color-on-deep-muted); }
+  .orgs__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .orgs__list li { padding-block: var(--space-4); border-top: var(--hairline) solid var(--color-deep-line); font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); line-height: 1.05; }
+  .orgs__list li:last-child { border-bottom: var(--hairline) solid var(--color-deep-line); }
+
+  @media (min-width: 64rem) {
+    .orgs__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-8); align-items: start; }
+    .orgs__list li { padding-block: var(--space-5); }
+  }
+</style>

@@ -1,0 +1,51 @@
+/* Shared components of the Medplanet stand system: buttons, marks, section heads, text links. Values only through tokens.css. */
+body { font-size: var(--text-body); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1; letter-spacing: -0.01em; margin: 0; overflow-wrap: break-word; min-width: 0; }
+p { margin: 0; }
+
+.h2 { font-size: var(--text-section); line-height: 1; }
+.h3 { font-size: var(--text-title); font-weight: 700; line-height: 1.02; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3); min-height: var(--control-h); padding-inline: var(--space-5); border-radius: var(--radius); border: 2px solid transparent; font-family: var(--font-body); font-size: var(--text-body); font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.btn:active { transform: scale(.98); }
+.btn--call { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--call:hover { background: var(--color-accent-hover); }
+.btn__num { font-family: var(--font-display); font-weight: 800; font-size: 1.375em; letter-spacing: 0; }
+.btn--line { border-color: var(--color-text); color: var(--color-text); background: transparent; }
+.btn--line:hover { background: var(--color-text); color: var(--color-surface); }
+.on-deep .btn--line { border-color: var(--color-on-deep); color: var(--color-on-deep); }
+.on-deep .btn--line:hover { background: var(--color-on-deep); color: var(--color-deep); }
+
+/* Text link */
+.tlink { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--color-accent); border-radius: var(--radius); transition: text-decoration-color var(--dur-fast) var(--ease-out), text-underline-offset var(--dur-fast) var(--ease-out); }
+.tlink:hover { text-decoration-color: currentColor; }
+.tlink:active { transform: scale(.98); }
+
+/* Quiet future item (FutureLink) inside content */
+.quiet { color: var(--color-muted); font-size: var(--text-small); font-weight: 700; min-height: 44px; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 4px; border-radius: var(--radius); }
+.quiet:hover { color: var(--color-text); }
+.on-deep .quiet { color: var(--color-on-deep-muted); }
+.on-deep .quiet:hover { color: var(--color-on-deep); }
+
+/* Stand mark: orange disc with a blue number (signature) */
+.mark { display: inline-grid; place-items: center; flex: none; width: var(--mark); height: var(--mark); border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); font-family: var(--font-display); font-weight: 800; font-size: calc(var(--mark) * 0.6); line-height: 1; font-variant-numeric: tabular-nums; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.mark.is-lit { background: var(--color-text); color: var(--color-surface); }
+
+/* Disabled state for real controls (none on the demo page yet; kept for FULL) */
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+
+/* Effect 3: direction boards open once (Directions.astro). Hidden only when scripts run (.js on <html>). */
+.js .board[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+.js .board[data-reveal]:not(.is-visible)::after { transform: scaleY(1); }
+@media (max-width: 63.99rem) {
+  .board[data-reveal] { transition: opacity 300ms var(--ease-out); }
+  .js .board[data-reveal]:not(.is-visible) { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .board[data-reveal]:not(.is-visible) { opacity: 1; }
+}
+
+.section { padding-block: var(--space-section); }
+.section__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-7); }
+.section__lede { max-width: 52ch; color: var(--color-muted); font-size: var(--text-lede); line-height: 1.5; }

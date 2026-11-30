@@ -1,0 +1,69 @@
+---
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/medplanet-logo.svg";
+import { FUTURE, email, mainPhone } from "../data/site";
+
+const anchors = [
+  { href: "#directions", label: "Каталог" },
+  { href: "#offers", label: "Знижки" },
+  { href: "#order", label: "Як замовити" },
+  { href: "#orgs", label: "Для організацій" },
+  { href: "#contacts", label: "Контакти" },
+];
+const buyers = ["Доставка і оплата", "Повернення і гарантія", "Сервіс і ремонт"];
+const company = ["Про компанію", "Конфіденційність"];
+---
+<footer class="ftr">
+  <div class="container ftr__grid">
+    <div class="ftr__brand">
+      <a class="ftr__logo" href="#top" aria-label="Medplanet, на початок сторінки"><img src={logo.src} width="188" height="74" alt="Medplanet" /></a>
+      <a class="ftr__tel" href={mainPhone.href}>{mainPhone.label}</a>
+      <a class="ftr__mail" href={`mailto:${email}`}>{email}</a>
+    </div>
+    <nav class="ftr__col" aria-label="Розділи сторінки">
+      <p class="ftr__title">Магазин</p>
+      <ul>{anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}</ul>
+    </nav>
+    <div class="ftr__col">
+      <p class="ftr__title">Покупцям</p>
+      <ul>{buyers.map((b) => <li><FutureLink note={FUTURE} class="future-link--start future-link--up">{b}</FutureLink></li>)}</ul>
+    </div>
+    <div class="ftr__col">
+      <p class="ftr__title">Компанія</p>
+      <ul>
+        {company.map((b) => <li><FutureLink note={FUTURE} class="future-link--start future-link--up">{b}</FutureLink></li>)}
+        <li class="ftr__lang"><span aria-current="true">Укр</span><FutureLink note={FUTURE} class="future-link--start future-link--up">рус</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container ftr__base">
+    <p>© 2026 Medplanet</p>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--color-surface); border-top: var(--hairline) solid var(--color-line-soft); padding-block: var(--space-7) var(--space-6); font-size: var(--text-small); }
+  .ftr__grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .ftr__brand { grid-column: 1 / -1; display: grid; gap: var(--space-1); justify-items: start; align-content: start; }
+  .ftr__logo { display: inline-flex; border-radius: var(--radius); margin-bottom: var(--space-3); }
+  .ftr__logo img { width: 132px; height: auto; }
+  .ftr__tel { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .ftr__tel:hover, .ftr__mail:hover, .ftr__col a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .ftr__mail { min-height: 44px; display: inline-flex; align-items: center; }
+  .ftr__title { font-weight: 700; margin-bottom: var(--space-2); }
+  .ftr__col ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .ftr__col a, .ftr__col :global(.future-link) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; border-radius: var(--radius); }
+  .ftr__col :global(.future-link) { color: var(--color-muted); }
+  .ftr__col :global(.future-link:hover) { color: var(--color-text); }
+  .ftr__lang { display: flex; gap: var(--space-3); align-items: center; }
+  .ftr__lang [aria-current] { font-weight: 700; }
+  .ftr__base { margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--hairline) solid var(--color-line-soft); color: var(--color-muted); }
+
+  @media (min-width: 64rem) {
+    .ftr__grid { grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2fr)); }
+    .ftr__brand { grid-column: auto; }
+  }
+  @media (max-width: 63.99rem) {
+    .ftr { padding-bottom: calc(var(--space-6) + var(--control-h) + var(--space-4)); }
+  }
+</style>

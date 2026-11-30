@@ -1,0 +1,28 @@
+---
+import Icon from "./Icon.astro";
+import { mainPhone } from "../data/site";
+---
+<div class="callbar" data-rec="R-030">
+  <a class="btn btn--call callbar__call" href={mainPhone.href}><Icon name="phone" /><span>Подзвонити</span></a>
+  <a class="btn btn--line callbar__cat" href="#directions">Каталог</a>
+</div>
+
+<script>
+  // Effect 4: the bar slides up once the hero has left the screen (phones only, see CSS).
+  const bar = document.querySelector<HTMLElement>(".callbar");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    bar.classList.add("is-hidden");
+    new IntersectionObserver(([e]) => {
+      bar.classList.toggle("is-hidden", e.isIntersecting);
+    }, { rootMargin: "0px 0px -40% 0px" }).observe(hero);
+  }
+</script>
+
+<style>
+  .callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-2); padding: var(--space-2) var(--space-4) calc(var(--space-2) + env(safe-area-inset-bottom)); background: var(--color-surface); border-top: var(--hairline) solid var(--color-line-soft); transition: transform 250ms var(--ease-out), visibility 0s linear 0s; }
+  .callbar .btn { width: 100%; padding-inline: var(--space-3); }
+  .callbar.is-hidden { transform: translateY(110%); visibility: hidden; transition: transform 250ms var(--ease-out), visibility 0s linear 250ms; }
+  @media (min-width: 64rem) { .callbar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
+</style>

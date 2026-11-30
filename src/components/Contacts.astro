@@ -1,0 +1,46 @@
+---
+import { phones, email, mailPick, hours, cities } from "../data/site";
+---
+<section id="contacts" class="section contacts" data-rec="R-030" aria-labelledby="contacts-h">
+  <div class="container contacts__grid">
+    <h2 id="contacts-h" class="h2 contacts__h">Контакти</h2>
+
+    <ul class="phones" aria-label="Телефони">
+      {phones.map((p) => <li><a href={p.href}>{p.label}</a><span class="visually-hidden">; </span></li>)}
+    </ul>
+
+    <dl class="info">
+      <div><dt>Дзвінки</dt><dd>пн–пт 9:00–21:00<br />сб–нд 9:00–18:00</dd></div>
+      <div><dt>Консультації</dt><dd>щодня 9:00–23:00</dd></div>
+      <div><dt>E-mail</dt><dd><a class="tlink" href={`mailto:${email}`}>{email}</a></dd></div>
+      <div><dt>Не знайшли товар</dt><dd><a class="tlink" href={mailPick}>Написати про підбір</a></dd></div>
+      <div class="info__wide"><dt>Представництва</dt><dd>{cities.join(", ")}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .contacts__grid { display: grid; gap: var(--space-6); }
+  .phones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 2px solid var(--color-text); }
+  .phones li { border-bottom: var(--hairline) solid var(--color-border); }
+  .phones a { display: flex; align-items: center; min-height: 64px; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); line-height: 1; text-decoration: none; white-space: nowrap; border-radius: var(--radius); transition: color var(--dur-fast) var(--ease-out); }
+  .phones a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .phones a:active { transform: scale(.98); }
+
+  .info { margin: 0; display: grid; gap: var(--space-5); }
+  .info dt { font-size: var(--text-small); color: var(--color-muted); margin-bottom: var(--space-1); }
+  .info dd { margin: 0; font-weight: 700; }
+  .info .tlink { min-height: 32px; overflow-wrap: anywhere; }
+
+  @media (min-width: 40rem) {
+    .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); }
+    .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .info__wide { grid-column: 1 / -1; }
+  }
+  @media (min-width: 64rem) {
+    .contacts__grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--space-7); row-gap: var(--space-6); }
+    .contacts__h { grid-column: 1 / -1; }
+    .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: start; }
+    .info { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  }
+</style>

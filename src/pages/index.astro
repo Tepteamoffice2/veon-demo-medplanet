@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Offers from "../components/Offers.astro";
+import Order from "../components/Order.astro";
+import Orgs from "../components/Orgs.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { phones, email, cities } from "../data/site";
+import logo from "../assets/medplanet-logo.svg";
+import sofiaCyr from "../fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2?url";
+
+const title = "Medplanet — тактична медицина, навчальні макети та медичне обладнання";
+const description = "Тактичні аптечки, макети зброї та ВНП, тренажери й медичне обладнання для закладів. Відправка день у день по Україні, участь у Prozorro. Тел. 050 305 83 84";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  name: "Medplanet",
+  email,
+  telephone: phones.map((p) => p.href.replace("tel:", "")),
+  areaServed: "UA",
+  address: cities.map((c) => ({ "@type": "PostalAddress", addressLocality: c, addressCountry: "UA" })),
+  contactPoint: [
+    { "@type": "ContactPoint", contactType: "sales", telephone: "+380503058384", availableLanguage: ["uk", "ru"],
+      hoursAvailable: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "21:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday"], opens: "09:00", closes: "18:00" },
+      ] },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={sofiaCyr} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href={logo.src} />
+    <script type="application/ld+json" data-rec="R-203" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Directions />
+  <Offers />
+  <Order />
+  <Orgs />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

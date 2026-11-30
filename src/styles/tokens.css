@@ -1,0 +1,123 @@
+/* Hallmark · shape: field stand · genre: modern-minimal · theme: custom · job: buy · idea: "Навчальний стенд Medplanet: real shop items laid out on a light field, numbered with orange marks and named in a legend with name, code and price" · vibe: "precise, practical, calm, product first, honest"
+ * paper: #E9ECEC · accent: #FF9923 · display: Sofia Sans Condensed · body: Manrope · hero: a deep-blue plate with the H1, one sentence and the call button, above a field of six numbered client items with their legend and a row of three facts · nav: white bar, logo, five anchors, open phone with hours, quiet search and cart · footer: light, four columns, logo to top · imagery: the product · signature: orange numbered marks tying each item to its legend line · surface: absolute
+ * axes: light/display-condensed/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, client cut-outs are only 201px; kept them at modest sizes on the field and let type and the marks carry scale */
+/* Hallmark · waive 7b · stamp says surface: absolute, #FFFFFF is in the approved concept palette · the header, order band, contacts and footer use the brand white from concept.md */
+/* Hallmark · waive 44c · custom run, hero: names a plate above a field with its legend column · concept.md first screen puts the stand under the plate, not beside it */
+/* Hallmark · waive 59 · the 64px gap sits between the hero facts row and the catalogue head on the same field · review asked to tighten the hero to catalogue step; other gaps stay 120px or more */
+/* Hallmark · waive 71 · h3.good__name in offer cards, price rows pinned to the card foot · review asked to align codes, prices and cart buttons across names of 2 to 5 lines */
+/* Hallmark · waive 69 · the main number sits in header, hero, contacts and footer · recommendation R-030 asks for the open number on every screen */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md): fill it from design/concept.md; waivers go right below it. */
+/* Client design tokens: ONLY from design/concept.md (veon-concept: colors #002D7B #FF9923 #E9ECEC #001B4D #FFFFFF; fonts Sofia Sans Condensed + Manrope). */
+
+@font-face {
+  font-family: "Sofia Sans Condensed";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Sofia Sans Condensed";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/sofia-sans-condensed-cyrillic-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Sofia Sans Condensed";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/sofia-sans-condensed-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/manrope-cyrillic-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* colour roles */
+  --color-bg: #E9ECEC;            /* поле стенду */
+  --color-surface: #FFFFFF;       /* шапка, смуги, футер */
+  --color-text: #002D7B;          /* фірмовий синій */
+  --color-muted: #4A5878;
+  --color-accent: #FF9923;        /* дзвінок, мітки, знижки */
+  --color-accent-hover: #F28A0C;
+  --color-accent-ink: #002D7B;
+  --color-deep: #001B4D;          /* табличка героя, блок для організацій */
+  --color-on-deep: #FFFFFF;
+  --color-on-deep-muted: #B8C3D9;
+  --color-deep-line: #2A4170;
+  --color-border: #C3CAD3;
+  --color-line-soft: #D5DADF;
+  --color-shadow: rgb(0 27 77 / 0.16);
+
+  /* type */
+  --font-display: "Sofia Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --text-hero: clamp(2.75rem, 1.9rem + 3.6vw, 5.5rem);
+  --text-section: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem);
+  --text-title: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem);
+  --text-figure: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  --text-statement: clamp(6rem, 3rem + 12vw, 13rem);
+  --text-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --text-small: 0.875rem;
+  --text-tiny: 0.8125rem;
+
+  /* space (8-based rhythm) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --space-7: 4rem;
+  --space-8: 6rem;
+  --space-9: 9rem;
+  --space: clamp(1.25rem, 0.6rem + 2.4vw, 3.75rem);
+  --space-section: clamp(5rem, 2.6rem + 8vw, 9rem);
+  --space-section-tight: clamp(4rem, 2.4rem + 5.4vw, 7.5rem);
+
+  /* shape and size */
+  --radius: 6px;
+  --radius-lg: 10px;
+  --container: 1320px;
+  --header-h: 60px;
+  --control-h: 52px;
+  --mark: 24px;
+  --hairline: 1px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+}
+
+@media (min-width: 64rem) {
+  :root { --header-h: 72px; --mark: 28px; }
+}
